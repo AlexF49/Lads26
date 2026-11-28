@@ -14,9 +14,41 @@
       <h1 class="header__title">🍽️ Food Menu</h1>
     </header>
 
-    <div class="rules-card">
-      <p class="rules-card__subtitle">Coming soon</p>
+    <p id="status" class="status"></p>
+
+    <div id="nights"></div>
+  </div>
+
+  <!-- Editing one night -->
+  <div id="night-backdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 class="modal__title" id="night-title"></h2>
+      <form id="night-form">
+        <label class="modal__label">
+          Note
+          <input type="text" id="night-note" placeholder="Optional — e.g. Eating out" maxlength="80" />
+        </label>
+        <label class="modal__label">
+          Adults
+          <input type="text" id="night-adults" placeholder="e.g. Piri-piri chicken" maxlength="160" />
+        </label>
+        <label class="modal__label">
+          Kids
+          <input type="text" id="night-kids" placeholder="e.g. Pasta" maxlength="160" />
+        </label>
+        <label class="modal__label">
+          Chefs
+          <input type="text" id="night-chefs" placeholder="e.g. Alex & Conrad" maxlength="80" />
+        </label>
+        <p id="night-error" class="modal__error" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="change-btn" data-close>Cancel</button>
+          <button type="submit" class="save-btn itinerary-save-btn">Save</button>
+        </div>
+      </form>
     </div>
   </div>
+
+  <script type="module" src="js/food.js"></script>
 </body>
 </html>

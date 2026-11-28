@@ -2082,3 +2082,60 @@ body {
   color: var(--europe);
   text-decoration: none;
 }
+/* ---- EH27 food menu: a card per night ---- */
+.food-night {
+  display: block;
+  width: 100%;
+  background: var(--bg-card);
+  border: none;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.food-night__title {
+  display: block;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid #e3e7e4;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.food-night__note {
+  display: inline-block;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: var(--europe);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.food-night__row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
+}
+
+.food-night__label {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.food-night__value {
+  overflow-wrap: anywhere;
+}
+
+.food-night__value--tbc {
+  color: var(--text-muted);
+  font-style: italic;
+}

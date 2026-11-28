@@ -16,4 +16,4 @@ function tile({ href, label, subtitle }) {
 for (const [year, { ready, subtitle }] of Object.entries(YEARS)) {
   tilesEl.appendChild(tile({ href: ready ? `/${year}/` : null, label: year, subtitle }));
 }
-tilesEl.appendChild(tile({ href: '/eh27/', label: 'EH27', subtitle: 'Coming soon' }));
+tilesEl.appendChild(tile({ href: '/eh27/', label: 'EH27', subtitle: 'Holiday' }));

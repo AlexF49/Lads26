@@ -12,5 +12,5 @@
 // Adding 2028: add a row here, then set up its data (see sql/).
 export const YEARS = {
   2026: { ruleset: '2026', ready: true, subtitle: 'Quinta do Lago' },
-  2027: { ruleset: '2026', ready: false, subtitle: 'Coming soon' },
+  2027: { ruleset: '2026', ready: true, subtitle: 'Set up from 2026' },
 };

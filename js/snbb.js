@@ -1,6 +1,7 @@
+import { storageKey } from './year.js';
 // Saturday Night Ballbag — house rules + ball list per year, transcribed from the
 // documents in the SNBB/ folder (2025.pdf, 2026.msg). Static content, no Supabase.
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const tab2025El = document.getElementById('2025-tab');
 const tab2026El = document.getElementById('2026-tab');
@@ -248,7 +249,7 @@ function render2027() {
 
 function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
 

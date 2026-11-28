@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    { "source": "/:year(\\d{4})", "destination": "/:year/", "permanent": false },
+    {
+      "source": "/:page(start|home|leaderboard|match|matchday|rules|snbb|bios|history|expenses|gallery|admin|info).html",
+      "destination": "/2026/:page.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/:year(\\d{4})/", "destination": "/start.html" },
+    { "source": "/:year(\\d{4})/:path*", "destination": "/:path*" }
+  ],
   "headers": [
     {
       "source": "/css/(.*)",
@@ -6,6 +18,14 @@
     },
     {
       "source": "/js/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
+    },
+    {
+      "source": "/:year(\\d{4})/css/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
+    },
+    {
+      "source": "/:year(\\d{4})/js/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
     }
   ]

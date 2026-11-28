@@ -1,4 +1,5 @@
-const STORAGE_KEY = 'lads26_player_id';
+import { storageKey } from './year.js';
+const STORAGE_KEY = storageKey('player_id');
 
 const transfersTabEl = document.getElementById('transfers-tab');
 const restaurantsTabEl = document.getElementById('restaurants-tab');
@@ -61,7 +62,7 @@ function render() {
 
 function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
 

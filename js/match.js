@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient.js';
-import { netScore, strokesReceived } from './scoring.js';
 import {
+  netScore,
+  strokesReceived,
   buildSides,
   computeMatchMinHandicap,
   relativeHandicap,
@@ -11,11 +12,13 @@ import {
   betterballHammerSuccess,
   aggregateEvent,
   lastHoleForCourse,
-} from './matchLogic.js';
-import { buildPrediction, totalHolesCompleted } from './predictor.js';
+  buildPrediction,
+  totalHolesCompleted,
+} from './ruleset.js';
 import { queueWrite, initAutoSync, onQueueChange, pendingCount } from './offlineQueue.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const params = new URLSearchParams(window.location.search);
 const matchId = params.get('id');
@@ -965,7 +968,7 @@ function renderHole() {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
   if (!matchId) {

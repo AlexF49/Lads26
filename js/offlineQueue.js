@@ -6,7 +6,9 @@
 // so replaying one twice, or out of order relative to a different hole/match, is safe —
 // last write wins, which is fine since each match only ever has one scorer.
 
-const QUEUE_KEY = 'lads26_pending_writes';
+import { storageKey } from './year.js';
+
+const QUEUE_KEY = storageKey('pending_writes');
 const RETRY_INTERVAL_MS = 15000;
 
 function loadQueue() {

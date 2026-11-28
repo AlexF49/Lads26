@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient.js';
+import { storageKey, YEAR } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const statusEl = document.getElementById('status');
 const totalsRowEl = document.getElementById('totals-row');
@@ -120,7 +121,7 @@ function exportToExcel() {
   const ws = XLSX.utils.aoa_to_sheet(rows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Expenses');
-  XLSX.writeFile(wb, 'Lads2026-Expenses.xlsx');
+  XLSX.writeFile(wb, `Lads${YEAR}-Expenses.xlsx`);
 }
 
 expenseForm.addEventListener('submit', async (e) => {
@@ -161,7 +162,7 @@ exportBtn.addEventListener('click', exportToExcel);
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
   setStatus('Loading…');

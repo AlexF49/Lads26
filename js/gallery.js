@@ -1,9 +1,10 @@
 import { supabase } from './supabaseClient.js';
 import { SUPABASE_URL } from './config.js';
+import { storageKey, YEAR } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 const BUCKET = 'gallery-photos';
-const CURRENT_YEAR = 2026;
+const CURRENT_YEAR = YEAR;
 
 const statusEl = document.getElementById('status');
 const uploadBtn = document.getElementById('upload-btn');
@@ -32,7 +33,7 @@ function renderGrid() {
         .map(
           (p) => `
     <button type="button" class="gallery-tile" data-url="${publicUrl(p.storage_path)}">
-      <img src="${publicUrl(p.storage_path)}" alt="${p.caption ?? 'Lads 2026 photo'}" />
+      <img src="${publicUrl(p.storage_path)}" alt="${p.caption ?? `Lads ${YEAR} photo`}" />
     </button>`
         )
         .join('')
@@ -131,7 +132,7 @@ fileInput.addEventListener('change', async () => {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
   setStatus('Loading…');

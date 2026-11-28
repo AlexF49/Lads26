@@ -1891,3 +1891,38 @@ body {
   font-size: 1.2rem;
   font-weight: 700;
 }
+
+/* ---- Splash page (site root) ---- */
+.splash-tiles {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.splash-tile {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.splash-tile--disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.splash-tile__label {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.splash-tile__subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: right;
+}

@@ -1,7 +1,8 @@
 import { supabase } from './supabaseClient.js';
-import { teeTimeForMatch, aggregateEvent } from './matchLogic.js';
+import { teeTimeForMatch, aggregateEvent } from './ruleset.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const params = new URLSearchParams(window.location.search);
 const day = parseInt(params.get('day'), 10);
@@ -266,7 +267,7 @@ async function render() {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
   if (![1, 2, 3].includes(day)) {

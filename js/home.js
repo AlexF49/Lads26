@@ -1,8 +1,8 @@
 import { supabase } from './supabaseClient.js';
-import { aggregateEvent } from './matchLogic.js';
-import { buildPrediction } from './predictor.js';
+import { aggregateEvent, buildPrediction } from './ruleset.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const playingAsEl = document.getElementById('playing-as');
 const teamScoresEl = document.getElementById('team-scores');
@@ -110,7 +110,7 @@ function renderTeamScores(teamTotals) {
 async function init() {
   const playerId = localStorage.getItem(STORAGE_KEY);
   if (!playerId) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
 

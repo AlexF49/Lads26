@@ -1,7 +1,8 @@
 import { supabase } from './supabaseClient.js';
-import { pointsForDay } from './matchLogic.js';
+import { pointsForDay } from './ruleset.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const formatRowEl = document.getElementById('format-row');
 const contentEl = document.getElementById('rules-content');
@@ -214,7 +215,7 @@ function render(competitionTypes) {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
 

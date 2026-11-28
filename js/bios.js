@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const statusEl = document.getElementById('status');
 const teamTabsEl = document.getElementById('team-tabs');
@@ -189,7 +190,7 @@ function renderPlayers(teamPlayers, team) {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
 

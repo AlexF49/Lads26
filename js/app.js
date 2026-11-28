@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const statusEl = document.getElementById('status');
 const teamsEl = document.getElementById('teams');

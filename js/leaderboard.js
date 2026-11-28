@@ -1,8 +1,12 @@
 import { supabase } from './supabaseClient.js';
-import { aggregateEvent } from './matchLogic.js';
-import { buildPrediction, TOTAL_HOLES } from './predictor.js';
+import {
+  aggregateEvent,
+  buildPrediction,
+  TOTAL_HOLES,
+} from './ruleset.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
+const STORAGE_KEY = storageKey('player_id');
 
 const statusEl = document.getElementById('status');
 const updatedAtEl = document.getElementById('updated-at');
@@ -383,7 +387,7 @@ function watchForChanges() {
 
 async function init() {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    window.location.href = 'index.html';
+    window.location.href = 'start.html';
     return;
   }
   wireTabs();

@@ -14,9 +14,55 @@
       <h1 class="header__title">🗓️ Itinerary</h1>
     </header>
 
-    <div class="rules-card">
-      <p class="rules-card__subtitle">Coming soon</p>
+    <p id="status" class="status"></p>
+
+    <div id="itinerary"></div>
+
+    <button type="button" id="add-day-btn" class="save-btn itinerary-add-btn">+ Add day</button>
+  </div>
+
+  <!-- Adding or editing an event -->
+  <div id="event-backdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 class="modal__title" id="event-title">Add event</h2>
+      <form id="event-form">
+        <label class="modal__label">
+          Event
+          <input type="text" id="event-name" placeholder="e.g. Boat trip" maxlength="120" required />
+        </label>
+        <label class="modal__label">
+          Notes
+          <textarea id="event-notes" rows="3" placeholder="Optional — time, where to meet, what to bring…"></textarea>
+        </label>
+        <p id="event-error" class="modal__error" hidden></p>
+        <div class="modal__actions">
+          <button type="button" id="event-delete-btn" class="itinerary-delete-btn" hidden>Delete</button>
+          <button type="button" class="change-btn" data-close>Cancel</button>
+          <button type="submit" class="save-btn itinerary-save-btn">Save</button>
+        </div>
+      </form>
     </div>
   </div>
+
+  <!-- Adding a day, or changing / removing one -->
+  <div id="day-backdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 class="modal__title" id="day-title">Add day</h2>
+      <form id="day-form">
+        <label class="modal__label">
+          Date
+          <input type="date" id="day-date" required />
+        </label>
+        <p id="day-error" class="modal__error" hidden></p>
+        <div class="modal__actions">
+          <button type="button" id="day-delete-btn" class="itinerary-delete-btn" hidden>Remove day</button>
+          <button type="button" class="change-btn" data-close>Cancel</button>
+          <button type="submit" class="save-btn itinerary-save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/itinerary.js"></script>
 </body>
 </html>

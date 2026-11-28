@@ -1944,3 +1944,99 @@ body {
 .tile--large .tile__label {
   font-size: 1rem;
 }
+/* ---- EH27 itinerary: a block per day with its events ---- */
+.itinerary-day {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 0.9rem 1rem 0.75rem;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.itinerary-day__title {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0 0 0.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid #e3e7e4;
+  text-align: left;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.itinerary-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.itinerary-event {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #eef1ef;
+  padding: 0.6rem 0;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.itinerary-event__title {
+  display: block;
+  font-weight: 700;
+}
+
+.itinerary-event__notes {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.itinerary-add-event {
+  background: none;
+  border: none;
+  padding: 0.6rem 0 0.1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--europe);
+  cursor: pointer;
+}
+
+.itinerary-add-btn {
+  margin-top: 0.25rem;
+}
+
+.itinerary-save-btn {
+  width: auto;
+  flex: 1;
+}
+
+.itinerary-delete-btn {
+  margin-right: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #c0392b;
+  cursor: pointer;
+}
+
+.itinerary-delete-btn--confirm {
+  background: #c0392b;
+  color: #ffffff;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+}

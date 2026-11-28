@@ -1,7 +1,8 @@
 import { supabase } from './supabaseClient.js';
+import { storageKey } from './year.js';
 
-const STORAGE_KEY = 'lads26_player_id';
-const ADMIN_UNLOCK_KEY = 'lads26_admin_unlocked';
+const STORAGE_KEY = storageKey('player_id');
+const ADMIN_UNLOCK_KEY = storageKey('admin_unlocked');
 const ADMIN_PASSWORD = 'SNBB';
 
 const statusEl = document.getElementById('status');
@@ -62,8 +63,13 @@ function renderCourses(courses) {
   coursesBodyEl.innerHTML = courses
     .map(
       (c) => `
-    <tr data-course-id="${c.id}">
+    <tr data-course-id="${c.id}" data-day="${c.day}">
       <td>${c.name}</td>
+      <td>
+        <select class="admin-select" data-field="day">
+          ${[1, 2, 3].map((d) => `<option value="${d}" ${c.day === d ? 'selected' : ''}>Day ${d}</option>`).join('')}
+        </select>
+      </td>
       <td>
         <select class="admin-select" data-field="start_hole">
           <option value="1" ${c.start_hole === 1 ? 'selected' : ''}>Started on #1</option>
@@ -74,19 +80,51 @@ function renderCourses(courses) {
     )
     .join('');
 
-  coursesBodyEl.querySelectorAll('[data-field]').forEach((el) => {
+  coursesBodyEl.querySelectorAll('[data-field="start_hole"]').forEach((el) => {
     el.addEventListener('change', async () => {
       const row = el.closest('[data-course-id]');
       const courseId = row.dataset.courseId;
-      const field = el.dataset.field;
       const value = parseInt(el.value, 10);
 
-      const { error } = await supabase.from('courses').update({ [field]: value }).eq('id', courseId);
+      const { error } = await supabase.from('courses').update({ start_hole: value }).eq('id', courseId);
       if (error) {
         setStatus(`Could not save: ${error.message}`, true);
         return;
       }
       setStatus('Saved ✓');
+    });
+  });
+
+  // Swapping which day a course is played on: courses.day is unique, so two courses can
+  // never share a day. Park the course currently on the target day at an unused temp day
+  // first, then move this course in, then give the parked one this course's old day.
+  coursesBodyEl.querySelectorAll('[data-field="day"]').forEach((el) => {
+    el.addEventListener('change', async () => {
+      const row = el.closest('[data-course-id]');
+      const courseId = row.dataset.courseId;
+      const oldDay = parseInt(row.dataset.day, 10);
+      const newDay = parseInt(el.value, 10);
+      if (newDay === oldDay) return;
+
+      const otherCourse = courses.find((c) => c.day === newDay);
+      if (!otherCourse) {
+        setStatus('Could not find a course currently on that day.', true);
+        el.value = String(oldDay);
+        return;
+      }
+
+      const TEMP_DAY = 0;
+      let { error } = await supabase.from('courses').update({ day: TEMP_DAY }).eq('id', otherCourse.id);
+      if (!error) ({ error } = await supabase.from('courses').update({ day: newDay }).eq('id', courseId));
+      if (!error) ({ error } = await supabase.from('courses').update({ day: oldDay }).eq('id', otherCourse.id));
+
+      if (error) {
+        setStatus(`Could not save: ${error.message}`, true);
+        el.value = String(oldDay);
+        return;
+      }
+      setStatus('Saved ✓');
+      init();
     });
   });
 }
@@ -97,7 +135,7 @@ function renderHoles(courses, holes) {
   holesSectionsEl.innerHTML = courses
     .map(
       (c) => `
-    <h3 class="admin-subsection-title">Day ${c.day} · ${c.name}</h3>
+    <h3 class="admin-subsection-title">${c.name}</h3>
     <div class="expenses-table-wrap">
       <table class="expenses-table" data-course-id="${c.id}">
         <thead>
@@ -229,7 +267,7 @@ adminGateFormEl.addEventListener('submit', (e) => {
 });
 
 if (!localStorage.getItem(STORAGE_KEY)) {
-  window.location.href = 'index.html';
+  window.location.href = 'start.html';
 } else if (localStorage.getItem(ADMIN_UNLOCK_KEY)) {
   adminGateEl.hidden = true;
   adminContentEl.hidden = false;

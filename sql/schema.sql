@@ -6,6 +6,10 @@
 -- corrections, expenses, photos) is created now so the schema never needs a breaking change
 -- later — later sessions just start writing to tables that already exist.
 
+-- Multi-year: this file is the original single-year (2026) shape. A fresh install also
+-- needs sql/migrate_multi_year.sql run after it (adds the per-year `year` column, keys and
+-- policies), then sql/new_year.sql to set up further years.
+
 create extension if not exists pgcrypto;
 
 -- ============================================================================

@@ -15,6 +15,7 @@ const day = new URLSearchParams(window.location.search).get('day');
 
 const statusEl = document.getElementById('status');
 const titleEl = document.getElementById('day-title');
+const lunchEl = document.getElementById('lunch');
 const summaryEl = document.getElementById('summary');
 const wrapEl = document.getElementById('choices-wrap');
 const headEl = document.getElementById('choices-head');
@@ -49,7 +50,8 @@ function renderSummary() {
   for (const p of people) counts[choiceFor(p)].push(p.name);
 
   summaryEl.innerHTML = `
-    <h2 class="rules-card__title">For the chefs</h2>
+    <h2 class="rules-card__title">Dinner</h2>
+    <p class="rules-card__subtitle choices-subtitle">For the chefs</p>
     ${CHOICES.filter(({ key }) => night[key] || counts[key].length).map(({ key, label }) => `
       <div class="choices-count">
         <span class="choices-count__n">${counts[key].length}</span>
@@ -58,7 +60,22 @@ function renderSummary() {
           <span class="choices-count__who">${counts[key].length ? escapeHtml(counts[key].join(', ')) : 'Nobody'}</span>
         </span>
       </div>`).join('')}
-    ${night.sides ? `<p class="choices-sides">Sides: ${escapeHtml(night.sides)}</p>` : ''}`;
+    <div class="choices-count">
+      <span class="choices-count__n choices-count__n--sides" aria-hidden="true">🥗</span>
+      <span class="choices-count__dish">
+        <strong>Sides</strong>
+        <span class="choices-count__who">${night.sides ? escapeHtml(night.sides) : 'TBC'}</span>
+      </span>
+    </div>`;
+}
+
+// Lunch is shared (no choices): the day's main on top of the usual spread.
+function renderLunch() {
+  lunchEl.innerHTML = `
+    <h2 class="rules-card__title">Lunch</h2>
+    <p class="choices-lunch">${night.lunch ? escapeHtml(night.lunch) : '<span class="food-night__value--tbc">TBC</span>'}</p>
+    <p class="choices-lunch-note">With the usual spread of salad, bread, cheese and cured meats.</p>`;
+  lunchEl.hidden = false;
 }
 
 function renderTable() {
@@ -99,7 +116,7 @@ function render() {
 
 async function load() {
   const [nightRes, peopleRes, choicesRes] = await Promise.all([
-    supabase.from('eh27_food_nights').select('day, note, option1, option2, sides, kids').eq('day', day).maybeSingle(),
+    supabase.from('eh27_food_nights').select('day, note, lunch, option1, option2, sides, kids').eq('day', day).maybeSingle(),
     supabase.from('eh27_people').select('name, is_child').order('sort_order'),
     supabase.from('eh27_food_choices').select('person, choice').eq('day', day),
   ]);
@@ -116,6 +133,7 @@ async function load() {
   night = nightRes.data;
   titleEl.textContent = `🍽️ ${formatDay(day)}`;
   document.title = `EH27 · ${formatDay(day)}`;
+  renderLunch();
 
   if (night.note && !night.option1) {
     setStatus(`${night.note} — no dinner choices to make.`);

@@ -2205,8 +2205,23 @@ body {
   overflow-wrap: anywhere;
 }
 
-.choices-sides {
-  margin: 0.6rem 0 0;
+.choices-count__n--sides {
+  background: #eef3ff;
+  font-size: 1.1rem;
+}
+
+.choices-subtitle {
+  margin-top: -0.4rem;
+}
+
+.choices-lunch {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.choices-lunch-note {
+  margin: 0.3rem 0 0;
   font-size: 0.85rem;
   color: var(--text-muted);
 }

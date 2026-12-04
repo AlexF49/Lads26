@@ -1,11 +1,14 @@
-// EH27 food menu: a card per day (lunch, adults' dinner, sides, kids, chefs, plus an
+// EH27 food menu: a card per day (lunch, dinner options, sides, kids, chefs, plus an
 // optional note such as "Eating out" and a website link). Anyone can edit, and every open
-// page updates live. Data: eh27_food_nights (sql/eh27_food.sql, sql/eh27_food_details.sql).
+// page updates live. On home-cooked nights the day name links to that night's choices page
+// (food-day.html). Data: eh27_food_nights (sql/eh27_food*.sql).
 import { supabase } from './supabaseClient.js';
 
+// optional: hidden when empty rather than shown as "TBC" (most nights have one main).
 const FIELDS = [
   { key: 'lunch', label: 'Lunch' },
-  { key: 'adults', label: 'Adults' },
+  { key: 'option1', label: 'Option 1' },
+  { key: 'option2', label: 'Option 2', optional: true },
   { key: 'sides', label: 'Sides' },
   { key: 'kids', label: 'Kids' },
   { key: 'chefs', label: 'Chefs' },
@@ -20,7 +23,8 @@ const errorEl = document.getElementById('night-error');
 const inputs = {
   note: document.getElementById('night-note'),
   lunch: document.getElementById('night-lunch'),
-  adults: document.getElementById('night-adults'),
+  option1: document.getElementById('night-option1'),
+  option2: document.getElementById('night-option2'),
   sides: document.getElementById('night-sides'),
   kids: document.getElementById('night-kids'),
   chefs: document.getElementById('night-chefs'),
@@ -55,13 +59,17 @@ function render() {
   // in; normal nights show every row, with "TBC" for anything not decided yet.
   nightsEl.innerHTML = nights
     .map((n) => {
-      const rows = FIELDS.filter(({ key }) => !n.note || n[key]);
-      // The website link sits outside the tappable card, so tapping it opens the site
-      // rather than the edit form.
+      const rows = FIELDS.filter(({ key, optional }) => (!n.note && !optional) || n[key]);
+      // Home-cooked nights: the day name is a link to who's having what. The day link and
+      // the website link sit outside the tappable card, so they navigate rather than
+      // opening the edit form.
+      const title = n.note
+        ? `<span class="food-night__title">${formatDay(n.day)}</span>`
+        : `<a class="food-night__title food-night__title--link" href="food-day.html?day=${n.day}">${formatDay(n.day)} &rsaquo;</a>`;
       return `
         <div class="food-night">
+          ${title}
           <button type="button" class="food-night__card" data-day="${n.day}">
-            <span class="food-night__title">${formatDay(n.day)}</span>
             ${n.note ? `<span class="food-night__note">${escapeHtml(n.note)}</span>` : ''}
             ${rows.map(({ key, label }) => `
               <span class="food-night__row">
@@ -76,7 +84,7 @@ function render() {
 }
 
 async function load() {
-  const { data, error } = await supabase.from('eh27_food_nights').select('day, note, lunch, adults, sides, kids, chefs, link').order('day');
+  const { data, error } = await supabase.from('eh27_food_nights').select('day, note, lunch, option1, option2, sides, kids, chefs, link').order('day');
   if (error) {
     setStatus(`Could not load the food menu: ${error.message}`, true);
     return;

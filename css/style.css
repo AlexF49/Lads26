@@ -2159,3 +2159,113 @@ body {
   font-size: 0.9rem;
   line-height: 1.5;
 }
+
+/* Home-cooked nights: the day name links to that night's dinner choices */
+.food-night__title--link {
+  color: var(--europe);
+  text-decoration: none;
+}
+
+/* ---- EH27 dinner choices for one night ---- */
+.choices-count {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #eef1ef;
+}
+
+.choices-count:last-of-type {
+  border-bottom: none;
+}
+
+.choices-count__n {
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--europe);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choices-count__dish {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+
+.choices-count__who {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.choices-sides {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.choices-wrap {
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.choices-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.choices-table th,
+.choices-table td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid #eef1ef;
+  text-align: center;
+}
+
+.choices-table thead th {
+  font-size: 0.8rem;
+  vertical-align: bottom;
+}
+
+.choices-table tbody th {
+  text-align: left;
+  padding-left: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.choices-table tbody tr:last-child th,
+.choices-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.choices-table__dish {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.choices-table__child {
+  display: block;
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.choices-table input[type="radio"] {
+  width: 1.3rem;
+  height: 1.3rem;
+  accent-color: var(--europe);
+  cursor: pointer;
+}

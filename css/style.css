@@ -2784,11 +2784,11 @@ a.traitors-name {
   color: var(--europe);
 }
 
-/* FBS Tours hub banner: Benagil cave beach (eh27/img/banner-benagil.jpg, credited on the page) */
+/* FBS Tours hub banner: Praia da Marinha beach (eh27/img/banner-beach.jpg, credited on the page) */
 .splash-banner--fbs {
-  background-image: linear-gradient(rgba(6, 14, 10, 0.35), rgba(6, 14, 10, 0.6)), url('../eh27/img/banner-benagil.jpg');
-  background-position: center 62%;
-  min-height: 10.5rem; /* tall enough to show the cave roof, beach and sea */
+  background-image: linear-gradient(rgba(6, 14, 10, 0.2), rgba(6, 14, 10, 0.45)), url('../eh27/img/banner-beach.jpg');
+  background-position: 35% 60%;
+  min-height: 10.5rem; /* tall enough to show the cliffs, beach and sea */
   display: flex;
   align-items: center;
   justify-content: center;

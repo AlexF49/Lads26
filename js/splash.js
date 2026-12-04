@@ -1,4 +1,4 @@
-// Splash page (site root): one tile per Lads year from js/years.js, plus EH27.
+// Splash page (site root): one tile per Lads year from js/years.js, plus FSB Tours.
 import { YEARS } from './years.js';
 
 const tilesEl = document.getElementById('splash-tiles');
@@ -16,4 +16,4 @@ function tile({ href, label, subtitle }) {
 for (const [year, { ready, subtitle }] of Object.entries(YEARS)) {
   tilesEl.appendChild(tile({ href: ready ? `/${year}/` : null, label: year, subtitle }));
 }
-tilesEl.appendChild(tile({ href: '/eh27/', label: 'EH27', subtitle: 'Holiday' }));
+tilesEl.appendChild(tile({ href: '/eh27/', label: 'FSB Tours', subtitle: 'Holiday' }));

@@ -1,4 +1,4 @@
-// EH27 itinerary: a block per day, each with a list of events. Anyone can edit, and every
+// FSB Tours itinerary: a block per day, each with a list of events. Anyone can edit, and every
 // open page updates live. Events can be dragged by their ⠿ handle to reorder them within a
 // day or move them to another day (SortableJS, loaded in itinerary.html), or moved with the
 // Day picker in the edit form. Data: eh27_itinerary_days + eh27_itinerary_events

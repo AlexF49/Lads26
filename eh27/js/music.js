@@ -1,4 +1,4 @@
-// EH27 music: one Spotify playlist per day of the trip, Saturday to Friday.
+// FSB Tours music: one Spotify playlist per day of the trip, Saturday to Friday.
 // To add a playlist, paste its Spotify link into `spotify` below and redeploy — the tile
 // then opens it; until then it shows "Playlist coming soon".
 const PLAYLISTS = [

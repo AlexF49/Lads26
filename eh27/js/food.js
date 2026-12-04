@@ -1,4 +1,4 @@
-// EH27 food menu: a card per day (lunch, dinner options, sides, kids, chefs, plus an
+// FSB Tours food menu: a card per day (lunch, dinner options, sides, kids, chefs, plus an
 // optional note such as "Eating out" and a website link). Anyone can edit, and every open
 // page updates live. On home-cooked nights the day name links to that night's choices page
 // (food-day.html). Data: eh27_food_nights (sql/eh27_food*.sql).

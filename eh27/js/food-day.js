@@ -1,4 +1,4 @@
-// EH27 dinner choices for one night (food-day.html?day=2027-08-01): everyone on the trip
+// FSB Tours dinner choices for one night (food-day.html?day=2027-08-01): everyone on the trip
 // with a radio choice of Option 1 / Option 2 / Kids, and a count for the chefs. Saves on
 // tap and updates live. Adults default to Option 1 and children to the kids' meal; only
 // changes from that default are stored. Data: eh27_people, eh27_food_choices,
@@ -132,7 +132,7 @@ async function load() {
 
   night = nightRes.data;
   titleEl.textContent = `🍽️ ${formatDay(day)}`;
-  document.title = `EH27 · ${formatDay(day)}`;
+  document.title = `FSB Tours · ${formatDay(day)}`;
   renderLunch();
 
   if (night.note && !night.option1) {

@@ -1975,17 +1975,48 @@ body {
   padding: 0;
 }
 
+/* One event row: a drag handle, then the tappable event (opens the edit form) */
+.itinerary-events__item {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #eef1ef;
+  background: var(--bg-card);
+}
+
+.itinerary-events__item--ghost {
+  opacity: 0.4;
+}
+
+.itinerary-event__handle {
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem 0 0.1rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none; /* touching the handle drags the event instead of scrolling */
+  user-select: none;
+}
+
 .itinerary-event {
+  flex: 1;
+  min-width: 0;
   display: block;
-  width: 100%;
   background: none;
   border: none;
-  border-bottom: 1px solid #eef1ef;
   padding: 0.6rem 0;
   text-align: left;
   font: inherit;
   color: var(--text);
   cursor: pointer;
+}
+
+/* While dragging, every day's list becomes a visible drop zone (empty days included) */
+.itinerary--dragging .itinerary-events {
+  min-height: 2.5rem;
+  border: 2px dashed #cfd8ff;
+  border-radius: 8px;
+  margin: 0.3rem 0;
 }
 
 .itinerary-event__title {

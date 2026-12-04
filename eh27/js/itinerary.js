@@ -1,6 +1,8 @@
 // EH27 itinerary: a block per day, each with a list of events. Anyone can edit, and every
-// open page updates live. Data: eh27_itinerary_days + eh27_itinerary_events
-// (sql/eh27_itinerary.sql).
+// open page updates live. Events can be dragged by their ⠿ handle to reorder them within a
+// day or move them to another day (SortableJS, loaded in itinerary.html), or moved with the
+// Day picker in the edit form. Data: eh27_itinerary_days + eh27_itinerary_events
+// (sql/eh27_itinerary.sql, sql/eh27_itinerary_order.sql).
 import { supabase } from './supabaseClient.js';
 
 const statusEl = document.getElementById('status');
@@ -11,6 +13,7 @@ const eventTitleEl = document.getElementById('event-title');
 const eventForm = document.getElementById('event-form');
 const eventNameEl = document.getElementById('event-name');
 const eventNotesEl = document.getElementById('event-notes');
+const eventDayEl = document.getElementById('event-day');
 const eventErrorEl = document.getElementById('event-error');
 const eventDeleteBtn = document.getElementById('event-delete-btn');
 
@@ -21,9 +24,12 @@ const dayDateEl = document.getElementById('day-date');
 const dayErrorEl = document.getElementById('day-error');
 const dayDeleteBtn = document.getElementById('day-delete-btn');
 
-let days = []; // [{ day, events: [...] }], in date order
+let days = []; // [{ day, events: [...] }], in date order, events in sort_order
 let editingEvent = null; // { day, id } — id null when adding
 let editingDay = null; // the date being changed, or null when adding a day
+let sortables = []; // one SortableJS instance per day's event list
+let busy = false; // mid-drag or saving a drag: hold live reloads until it's done
+let reloadWhenFree = false;
 
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
@@ -70,9 +76,10 @@ function render() {
     .map(({ day, events }) => `
       <section class="itinerary-day">
         <button type="button" class="itinerary-day__title" data-edit-day="${day}">${formatDay(day)}</button>
-        <ul class="itinerary-events">
+        <ul class="itinerary-events" data-list-day="${day}">
           ${events.map((ev) => `
-            <li>
+            <li class="itinerary-events__item" data-id="${ev.id}">
+              <span class="itinerary-event__handle" aria-label="Drag to move">⠿</span>
               <button type="button" class="itinerary-event" data-day="${day}" data-event="${ev.id}">
                 <span class="itinerary-event__title">${escapeHtml(ev.title)}</span>
                 ${ev.notes ? `<span class="itinerary-event__notes">${escapeHtml(ev.notes)}</span>` : ''}
@@ -82,12 +89,66 @@ function render() {
         <button type="button" class="itinerary-add-event" data-add-event="${day}">+ Add event</button>
       </section>`)
     .join('');
+
+  enableDragging();
+}
+
+// ---------------- Drag to reorder / move ----------------
+
+function enableDragging() {
+  sortables.forEach((s) => s.destroy());
+  sortables = [];
+  if (!window.Sortable) return; // library didn't load — the Day picker still works
+
+  sortables = [...listEl.querySelectorAll('[data-list-day]')].map((ul) =>
+    window.Sortable.create(ul, {
+      group: 'itinerary-events', // shared group = events can move between days
+      handle: '.itinerary-event__handle',
+      animation: 150,
+      ghostClass: 'itinerary-events__item--ghost',
+      // While dragging, every day's list shows a drop zone (so empty days can take events).
+      onStart: () => { busy = true; listEl.classList.add('itinerary--dragging'); },
+      onEnd: (e) => { listEl.classList.remove('itinerary--dragging'); saveOrder([e.from, e.to]); },
+    })
+  );
+}
+
+// After a drag, write the new position (and day, if it moved) of every event in the
+// affected lists. Only rows that actually changed are updated.
+async function saveOrder(lists) {
+  const byId = new Map(days.flatMap((d) => d.events.map((ev) => [ev.id, ev])));
+  const updates = [];
+  for (const ul of new Set(lists)) {
+    const day = ul.dataset.listDay;
+    [...ul.children].forEach((li, index) => {
+      const ev = byId.get(li.dataset.id);
+      if (ev && (ev.day !== day || ev.sort_order !== index)) {
+        updates.push(
+          supabase.from('eh27_itinerary_events')
+            .update({ day, sort_order: index, updated_at: new Date().toISOString() })
+            .eq('id', ev.id)
+        );
+      }
+    });
+  }
+
+  const results = await Promise.all(updates);
+  const failed = results.find((r) => r.error);
+  if (failed) setStatus(`Could not save the new order: ${failed.error.message}`, true);
+  busy = false;
+  reloadWhenFree = false;
+  load();
+}
+
+function liveReload() {
+  if (busy) reloadWhenFree = true;
+  else load();
 }
 
 async function load() {
   const [daysRes, eventsRes] = await Promise.all([
     supabase.from('eh27_itinerary_days').select('day').order('day'),
-    supabase.from('eh27_itinerary_events').select('id, day, title, notes').order('created_at'),
+    supabase.from('eh27_itinerary_events').select('id, day, title, notes, sort_order').order('sort_order').order('created_at'),
   ]);
   const error = daysRes.error || eventsRes.error;
   if (error) {
@@ -107,6 +168,8 @@ function openEvent(day, id = null) {
   eventTitleEl.textContent = `${ev ? 'Edit event' : 'Add event'} · ${formatDay(day)}`;
   eventNameEl.value = ev?.title ?? '';
   eventNotesEl.value = ev?.notes ?? '';
+  eventDayEl.innerHTML = days.map((d) => `<option value="${d.day}">${formatDay(d.day)}</option>`).join('');
+  eventDayEl.value = day;
   eventDeleteBtn.hidden = !ev;
   disarm(eventDeleteBtn, 'Delete');
   eventErrorEl.hidden = true;
@@ -119,10 +182,18 @@ eventForm.addEventListener('submit', async (e) => {
   const row = { title: eventNameEl.value.trim(), notes: eventNotesEl.value.trim() || null };
   if (!row.title) return;
 
+  // New events, and events moved to another day, go to the end of that day's list.
   const { day, id } = editingEvent;
+  const targetDay = eventDayEl.value || day;
+  const endOf = (d) => {
+    const events = days.find((x) => x.day === d)?.events ?? [];
+    return events.length ? Math.max(...events.map((ev) => ev.sort_order)) + 1 : 0;
+  };
+  if (targetDay !== day || !id) Object.assign(row, { day: targetDay, sort_order: endOf(targetDay) });
+
   const { error } = id
     ? await supabase.from('eh27_itinerary_events').update({ ...row, updated_at: new Date().toISOString() }).eq('id', id)
-    : await supabase.from('eh27_itinerary_events').insert({ ...row, day });
+    : await supabase.from('eh27_itinerary_events').insert(row);
   if (error) {
     showError(eventErrorEl, `Could not save: ${error.message}`);
     return;
@@ -224,8 +295,8 @@ for (const backdrop of [eventBackdrop, dayBackdrop]) {
 // Live updates: reload when anyone changes a day or an event.
 supabase
   .channel('eh27-itinerary')
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_itinerary_days' }, load)
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_itinerary_events' }, load)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_itinerary_days' }, liveReload)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_itinerary_events' }, liveReload)
   .subscribe();
 
 setStatus('Loading…');

@@ -34,6 +34,10 @@
           Notes
           <textarea id="event-notes" rows="3" placeholder="Optional — time, where to meet, what to bring…"></textarea>
         </label>
+        <label class="modal__label">
+          Day
+          <select id="event-day"></select>
+        </label>
         <p id="event-error" class="modal__error" hidden></p>
         <div class="modal__actions">
           <button type="button" id="event-delete-btn" class="itinerary-delete-btn" hidden>Delete</button>
@@ -63,6 +67,8 @@
     </div>
   </div>
 
+  <!-- SortableJS: touch-friendly drag and drop for reordering / moving events -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js"></script>
   <script type="module" src="js/itinerary.js"></script>
 </body>
 </html>

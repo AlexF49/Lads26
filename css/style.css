@@ -2679,6 +2679,19 @@ a.traitors-name {
   background: #ffffff;
 }
 
+/* Role colours on the banner (more specific than the banner's white default above) */
+.traitors-person-banner.traitors-name--traitor {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+}
+
+.traitors-person-banner.traitors-name--faithful {
+  background: #1e9e4f;
+  border-color: #1e9e4f;
+  color: #ffffff;
+}
+
 .traitors-person-banner--murdered .traitors-name__text {
   text-decoration: line-through;
 }

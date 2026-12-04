@@ -2315,3 +2315,97 @@ body {
   accent-color: var(--europe);
   cursor: pointer;
 }
+
+/* ---- FSB Tours special food requests: a block per day ---- */
+.requests-day__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e3e7e4;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.requests-day__count {
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--europe);
+  color: #ffffff;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.requests-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.requests-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eef1ef;
+}
+
+.requests-item__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.requests-item__remove {
+  flex: 0 0 auto;
+  min-width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.requests-empty {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.requests-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.requests-move {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid #e3e7e4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* First tap of a two-tap action (remove an item, move a day's items) */
+.requests-btn--armed {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+  padding: 0.4rem 0.7rem;
+}

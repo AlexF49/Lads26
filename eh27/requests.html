@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>FSB Tours · Special Food Requests</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <a href="./" class="back-link">&larr; FSB Tours</a>
+    <header class="header">
+      <h1 class="header__title">🛒 Special Food Requests</h1>
+    </header>
+
+    <div class="rules-card">
+      <p class="food-intro">Anything you'd like added to the food shop — food or drinks. Add it to the day of the shop; if there's no shop that day, move everything on to the next day.</p>
+    </div>
+
+    <p id="status" class="status"></p>
+
+    <div id="days"></div>
+  </div>
+
+  <!-- Adding an item -->
+  <div id="item-backdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 class="modal__title" id="item-title">Add item</h2>
+      <form id="item-form">
+        <label class="modal__label">
+          What would you like?
+          <input type="text" id="item-text" placeholder="e.g. Oat milk, 2 bottles of rosé" maxlength="200" required />
+        </label>
+        <p id="item-error" class="modal__error" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="change-btn" data-close>Cancel</button>
+          <button type="submit" class="save-btn itinerary-save-btn">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/requests.js"></script>
+</body>
+</html>

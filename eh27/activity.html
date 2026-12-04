@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>FSB Tours · Activity</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- One activity's information pack: activity.html?id=3. Content comes from
+       js/activities-data.js. -->
+  <div class="page">
+    <a href="activities.html" class="back-link">&larr; Activities</a>
+    <header class="header">
+      <h1 class="header__title" id="activity-title">Activity</h1>
+    </header>
+
+    <div class="rules-card" id="activity-body">
+      <p class="rules-card__subtitle">Details coming soon</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ACTIVITIES } from './js/activities-data.js';
+
+    const id = Number(new URLSearchParams(window.location.search).get('id'));
+    const activity = ACTIVITIES.find((a) => a.id === id);
+
+    if (activity) {
+      document.getElementById('activity-title').textContent = `${activity.emoji} ${activity.name}`;
+      document.title = `FSB Tours · ${activity.name}`;
+    } else {
+      document.getElementById('activity-body').innerHTML =
+        '<p class="rules-card__subtitle">Activity not found</p><p><a href="activities.html">Back to all activities</a></p>';
+    }
+  </script>
+</body>
+</html>

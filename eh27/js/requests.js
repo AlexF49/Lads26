@@ -1,4 +1,4 @@
-// FSB Tours special food requests: a block per day (the trip's days, Saturday to Friday)
+// FBS Tours special food requests: a block per day (the trip's days, Saturday to Friday)
 // listing what people want added to that day's shop. Anyone can add or remove items, or
 // move a whole day's list on to the next day if there's no shop. Updates live.
 // Data: eh27_shop_requests (sql/eh27_shop_requests.sql); days come from eh27_food_nights.

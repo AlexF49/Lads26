@@ -1,4 +1,4 @@
-// FSB Tours Traitors — one player's page (traitor.html?name=Karen), opened by tapping
+// FBS Tours Traitors — one player's page (traitor.html?name=Karen), opened by tapping
 // their name on traitors.html: set their role (Traitor / Faithful) and read or add notes
 // about them. Anyone can add or delete notes; everything updates live.
 // Data: eh27_traitors (role), eh27_traitor_notes (sql/eh27_traitor_notes.sql).
@@ -144,7 +144,7 @@ if (!name) {
   setStatus('No one chosen — go back to the Traitors page and tap a name.', true);
 } else {
   titleEl.textContent = `🗡️ ${name}`;
-  document.title = `FSB Tours · ${name}`;
+  document.title = `FBS Tours · ${name}`;
 
   // Live updates: role / murdered changes and new or deleted notes. Not filtered by person
   // — Realtime doesn't reliably filter deletes, and these tables are tiny.

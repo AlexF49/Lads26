@@ -1,4 +1,4 @@
-// FSB Tours family-day-out activities: one tile on activities.html and one information
+// FBS Tours family-day-out activities: one tile on activities.html and one information
 // page (activity.html?id=…) each. Summarised in our own words from each activity's website
 // (links below), checked December 2026 — prices and times can change, so check before
 // booking. GetYourGuide shows prices in £ for UK visitors; other sites in €.

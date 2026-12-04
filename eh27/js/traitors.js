@@ -1,4 +1,4 @@
-// FSB Tours Traitors: everyone on the trip, coloured by role (Traitor = red, Faithful =
+// FBS Tours Traitors: everyone on the trip, coloured by role (Traitor = red, Faithful =
 // green), with an Alive / Murdered slider. Tapping a name opens their page
 // (traitor.html?name=…) to set their role and read or add notes. Updates live.
 // Data: eh27_people + eh27_traitors + eh27_traitor_notes (sql/eh27_traitor*.sql).

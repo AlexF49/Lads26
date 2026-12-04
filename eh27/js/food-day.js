@@ -1,4 +1,4 @@
-// FSB Tours dinner choices for one night (food-day.html?day=2027-08-01): everyone on the trip
+// FBS Tours dinner choices for one night (food-day.html?day=2027-08-01): everyone on the trip
 // with tick boxes for Option 1 / Option 2 / Kids (any number, including none), and a count
 // for the chefs. Saves on tap and updates live. Adults default to Option 1 and children to
 // the kids' meal; only changes from that default are stored. Data: eh27_people,
@@ -146,7 +146,7 @@ async function load() {
 
   night = nightRes.data;
   titleEl.textContent = `🍽️ ${formatDay(day)}`;
-  document.title = `FSB Tours · ${formatDay(day)}`;
+  document.title = `FBS Tours · ${formatDay(day)}`;
   renderLunch();
 
   if (night.note && !night.option1) {

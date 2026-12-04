@@ -2787,12 +2787,7 @@ a.traitors-name {
 /* FBS Tours hub banner: Praia da Marinha beach (eh27/img/banner-beach.jpg, credited on the page) */
 .splash-banner--fbs {
   background-image: linear-gradient(rgba(6, 14, 10, 0.2), rgba(6, 14, 10, 0.45)), url('../eh27/img/banner-beach.jpg');
-  background-position: 35% 60%;
-  min-height: 10.5rem; /* tall enough to show the cliffs, beach and sea */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 1rem;
+  background-position: 35% 55%;
 }
 
 .photo-credit {

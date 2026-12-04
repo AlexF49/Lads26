@@ -28,7 +28,7 @@ insert into eh27_food_nights (day, note, chefs) values
   ('2027-07-31', null,               'Alex & Christina'),
   ('2027-08-01', null,               'Alex & Nick'),
   ('2027-08-02', 'Different option', null),
-  ('2027-08-03', null,               'Alex & Karen'),
+  ('2027-08-03', null,               'Alex & Chloe'),
   ('2027-08-04', 'Eating out',       null),
   ('2027-08-05', null,               'Alex & Conrad'),
-  ('2027-08-06', null,               'Alex & Chloe');
+  ('2027-08-06', null,               'Alex & Karen');

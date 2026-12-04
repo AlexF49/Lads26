@@ -57,6 +57,7 @@ function render() {
   daysEl.innerHTML = days
     .map((day, i) => {
       const dayItems = items.filter((it) => it.day === day);
+      const prev = days[i - 1];
       const next = days[i + 1];
       return `
         <section class="itinerary-day requests-day">
@@ -66,6 +67,8 @@ function render() {
                 ${dayItems.map((it) => `
                   <li class="requests-item">
                     <span class="requests-item__text">${escapeHtml(it.item)}</span>
+                    ${prev ? `<button type="button" class="requests-item__move" data-move-item="${it.id}" data-to="${prev}" aria-label="Move ${escapeHtml(it.item)} to ${weekday(prev)}" title="Move to ${weekday(prev)}">↑</button>` : ''}
+                    ${next ? `<button type="button" class="requests-item__move" data-move-item="${it.id}" data-to="${next}" aria-label="Move ${escapeHtml(it.item)} to ${weekday(next)}" title="Move to ${weekday(next)}">↓</button>` : ''}
                     <button type="button" class="requests-item__remove" data-remove="${it.id}" aria-label="Remove ${escapeHtml(it.item)}">✕</button>
                   </li>`).join('')}
               </ul>`
@@ -129,6 +132,18 @@ backdrop.addEventListener('click', (e) => {
 daysEl.addEventListener('click', async (e) => {
   const addBtn = e.target.closest('[data-add]');
   if (addBtn) return openAdd(addBtn.dataset.add);
+
+  // ↑ / ↓ on an item: move just that item to the day before / after (one tap — it's easy
+  // to move back).
+  const itemMoveBtn = e.target.closest('[data-move-item]');
+  if (itemMoveBtn) {
+    const { error } = await supabase
+      .from('eh27_shop_requests')
+      .update({ day: itemMoveBtn.dataset.to, updated_at: new Date().toISOString() })
+      .eq('id', itemMoveBtn.dataset.moveItem);
+    if (error) setStatus(`Could not move the item: ${error.message}`, true);
+    return load();
+  }
 
   const removeBtn = e.target.closest('[data-remove]');
   if (removeBtn) {

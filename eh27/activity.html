@@ -16,23 +16,70 @@
       <h1 class="header__title" id="activity-title">Activity</h1>
     </header>
 
-    <div class="rules-card" id="activity-body">
-      <p class="rules-card__subtitle">Details coming soon</p>
-    </div>
+    <div id="activity-body"></div>
   </div>
 
   <script type="module">
-    import { ACTIVITIES } from './js/activities-data.js';
+    import { ACTIVITIES, CHECKED } from './js/activities-data.js';
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
     const id = Number(new URLSearchParams(window.location.search).get('id'));
-    const activity = ACTIVITIES.find((a) => a.id === id);
+    const a = ACTIVITIES.find((x) => x.id === id);
+    const body = document.getElementById('activity-body');
 
-    if (activity) {
-      document.getElementById('activity-title').textContent = `${activity.emoji} ${activity.name}`;
-      document.title = `FSB Tours · ${activity.name}`;
+    if (!a) {
+      body.innerHTML = '<div class="rules-card"><p class="rules-card__subtitle">Activity not found</p><p><a href="activities.html">Back to all activities</a></p></div>';
     } else {
-      document.getElementById('activity-body').innerHTML =
-        '<p class="rules-card__subtitle">Activity not found</p><p><a href="activities.html">Back to all activities</a></p>';
+      document.getElementById('activity-title').textContent = `${a.emoji} ${a.name}`;
+      document.title = `FSB Tours · ${a.name}`;
+
+      const glance = a.glance
+        ? `<div class="activity-glance">
+            ${[['Ages', a.glance.ages], ['Duration', a.glance.duration], ['Price', a.glance.price]]
+              .filter(([, v]) => v)
+              .map(([label, v]) => `<div class="activity-glance__item"><span class="activity-glance__label">${label}</span><span class="activity-glance__value">${esc(v)}</span></div>`)
+              .join('')}
+          </div>`
+        : '';
+
+      const contact = [
+        ...(a.links ?? []).map((l) => `<a class="save-btn location-btn activity-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
+        a.phone ? `<a class="activity-contact" href="tel:${esc(a.phone.replace(/\s/g, ''))}">📞 ${esc(a.phone)}</a>` : '',
+        a.email ? `<a class="activity-contact" href="mailto:${esc(a.email)}">✉️ ${esc(a.email)}</a>` : '',
+      ].join('');
+
+      body.innerHTML = `
+        <div class="rules-card">
+          ${glance}
+          <p class="location-lead">${esc(a.about ?? 'Details coming soon.')}</p>
+        </div>
+
+        ${a.goodToKnow?.length ? `
+        <div class="rules-card">
+          <h2 class="rules-card__title">Good to know</h2>
+          <ul class="rules-list">${a.goodToKnow.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
+        </div>` : ''}
+
+        ${a.places?.length ? `
+        <div class="rules-card">
+          <h2 class="rules-card__title">Where</h2>
+          ${a.places.map((p) => `
+            <div class="activity-place">
+              <strong>${esc(p.name)}</strong>
+              <span class="activity-place__address">${esc(p.address)}</span>
+              <a class="location-link" href="${mapsUrl(p.map ?? p.address)}" target="_blank" rel="noopener">Directions in Google Maps &rarr;</a>
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${contact ? `
+        <div class="rules-card">
+          <h2 class="rules-card__title">Book &amp; contact</h2>
+          ${contact}
+        </div>` : ''}
+
+        <p class="activity-checked">Details checked ${CHECKED} — prices and times can change, so check before booking.</p>`;
     }
   </script>
 </body>

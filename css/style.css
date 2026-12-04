@@ -2585,3 +2585,74 @@ body {
 .traitors-role-btn--faithful {
   background: #1e9e4f;
 }
+
+/* ---- FSB Tours activity information page ---- */
+.activity-glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.activity-glance__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: #eef3ff;
+  text-align: center;
+}
+
+.activity-glance__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.activity-glance__value {
+  font-size: 0.82rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.activity-place {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.activity-place + .activity-place {
+  margin-top: 0.9rem;
+}
+
+.activity-place__address {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.activity-place .location-link {
+  margin-top: 0.3rem;
+}
+
+.activity-btn + .activity-btn {
+  margin-top: 0.5rem;
+}
+
+.activity-contact {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 700;
+  color: var(--europe);
+  text-decoration: none;
+}
+
+.activity-checked {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  color: #ffffff;
+  opacity: 0.8;
+  text-align: center;
+}

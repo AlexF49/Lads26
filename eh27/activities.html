@@ -28,6 +28,7 @@
       <a class="tile tile--large" href="activity.html?id=${a.id}">
         <span class="tile__emoji">${a.emoji}</span>
         <span class="tile__label">${a.name}</span>
+        ${a.tagline ? `<span class="tile__subtitle">${a.tagline}</span>` : ''}
       </a>`).join('');
   </script>
 </body>

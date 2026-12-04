@@ -2765,6 +2765,12 @@ a.traitors-name {
   white-space: pre-line;
 }
 
+/* Eating-out nights: the note shown as a highlighted "Dinner" row */
+.food-night__row--dinner .food-night__value {
+  font-weight: 700;
+  color: var(--europe);
+}
+
 .food-intro-card__edit {
   display: block;
   margin-top: 0.5rem;

@@ -71,15 +71,22 @@ function render() {
           <span class="food-night__label">${label}</span>
           <span class="food-night__value${n[key] ? '' : ' food-night__value--tbc'}">${n[key] ? escapeHtml(n[key]) : 'TBC'}</span>
         </span>`;
-      // Lunch comes first, then the note (it's about dinner, e.g. eating out), then dinner.
+      // Lunch comes first, then the note as a "Dinner" row (it's about dinner, e.g. eating
+      // out at a restaurant), then the rest of dinner.
       const lunchRows = rows.filter(({ key }) => key === 'lunch');
       const dinnerRows = rows.filter(({ key }) => key !== 'lunch');
+      const dinnerNote = n.note
+        ? `<span class="food-night__row food-night__row--dinner">
+            <span class="food-night__label">Dinner</span>
+            <span class="food-night__value">${escapeHtml(n.note)}</span>
+          </span>`
+        : '';
       return `
         <div class="food-night">
           ${title}
           <button type="button" class="food-night__card" data-day="${n.day}">
             ${lunchRows.map(row).join('')}
-            ${n.note ? `<span class="food-night__note">${escapeHtml(n.note)}</span>` : ''}
+            ${dinnerNote}
             ${dinnerRows.map(row).join('')}
           </button>
           ${n.link ? `<a class="food-night__link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">Restaurant website &rarr;</a>` : ''}

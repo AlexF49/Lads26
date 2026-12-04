@@ -2656,3 +2656,67 @@ body {
   opacity: 0.8;
   text-align: center;
 }
+
+/* ---- FSB Tours Traitors: names are links to each person's page; notes ---- */
+a.traitors-name {
+  text-decoration: none;
+}
+
+.traitors-name__notes {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.traitors-person-banner {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border: 2px solid #e3e7e4;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.traitors-person-banner--murdered .traitors-name__text {
+  text-decoration: line-through;
+}
+
+.traitors-note-form .save-btn {
+  margin-bottom: 0.5rem;
+}
+
+.traitors-note {
+  padding: 0.75rem 0;
+  border-top: 1px solid #eef1ef;
+}
+
+.traitors-note__text {
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.traitors-note__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.traitors-note__delete {
+  border: none;
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  color: #c0392b;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}

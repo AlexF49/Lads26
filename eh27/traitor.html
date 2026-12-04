@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>FSB Tours · Traitors</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- One player on the Traitors page (traitor.html?name=Karen): their role and notes. -->
+  <div class="page">
+    <a href="traitors.html" class="back-link">&larr; Traitors</a>
+    <header class="header">
+      <h1 class="header__title" id="person-title">🗡️ Traitors</h1>
+    </header>
+
+    <p id="status" class="status"></p>
+
+    <div class="rules-card" id="role-card" hidden>
+      <div class="traitors-person-banner" id="role-banner"></div>
+      <div class="traitors-role-buttons">
+        <button type="button" class="traitors-role-btn traitors-role-btn--traitor" data-role="traitor">🗡️ Traitor</button>
+        <button type="button" class="traitors-role-btn traitors-role-btn--faithful" data-role="faithful">🛡️ Faithful</button>
+      </div>
+      <button type="button" class="itinerary-delete-btn" data-role="">Clear role</button>
+    </div>
+
+    <div class="rules-card" id="notes-card" hidden>
+      <h2 class="rules-card__title">Notes</h2>
+      <form id="note-form" class="traitors-note-form">
+        <label class="modal__label">
+          Add a note
+          <textarea id="note-text" rows="3" maxlength="1000" placeholder="Suspicious behaviour, alibis, theories…" required></textarea>
+        </label>
+        <label class="modal__label">
+          Your name (optional)
+          <input type="text" id="note-author" maxlength="40" placeholder="e.g. Alex" />
+        </label>
+        <button type="submit" class="save-btn">Add note</button>
+      </form>
+      <div id="notes"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/traitor.js"></script>
+</body>
+</html>

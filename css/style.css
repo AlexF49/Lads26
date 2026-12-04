@@ -2787,8 +2787,12 @@ a.traitors-name {
 /* FBS Tours hub banner: Benagil cave beach (eh27/img/banner-benagil.jpg, credited on the page) */
 .splash-banner--fbs {
   background-image: linear-gradient(rgba(6, 14, 10, 0.35), rgba(6, 14, 10, 0.6)), url('../eh27/img/banner-benagil.jpg');
-  background-position: center 70%;
-  padding: 2.25rem 1rem 2rem;
+  background-position: center 62%;
+  min-height: 10.5rem; /* tall enough to show the cave roof, beach and sea */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
 }
 
 .photo-credit {

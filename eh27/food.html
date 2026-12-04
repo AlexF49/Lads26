@@ -16,6 +16,10 @@
 
     <p id="status" class="status"></p>
 
+    <div class="rules-card">
+      <p class="food-intro">🥗 Every lunch is a spread of salad, bread, cheese, cured meats and so on, with one main added on top — that day's main is shown below.</p>
+    </div>
+
     <div id="nights"></div>
   </div>
 
@@ -29,8 +33,16 @@
           <input type="text" id="night-note" placeholder="Optional — e.g. Eating out" maxlength="80" />
         </label>
         <label class="modal__label">
+          Lunch
+          <input type="text" id="night-lunch" placeholder="e.g. Toastie Day" maxlength="160" />
+        </label>
+        <label class="modal__label">
           Adults
-          <input type="text" id="night-adults" placeholder="e.g. Piri-piri chicken" maxlength="160" />
+          <input type="text" id="night-adults" placeholder="e.g. Sea Bream or Tuna" maxlength="160" />
+        </label>
+        <label class="modal__label">
+          Sides
+          <input type="text" id="night-sides" placeholder="e.g. Roasted Cauliflower, Cous Cous" maxlength="200" />
         </label>
         <label class="modal__label">
           Kids
@@ -39,6 +51,10 @@
         <label class="modal__label">
           Chefs
           <input type="text" id="night-chefs" placeholder="e.g. Alex & Conrad" maxlength="80" />
+        </label>
+        <label class="modal__label">
+          Link
+          <input type="text" id="night-link" placeholder="Optional — e.g. a restaurant's website" maxlength="300" inputmode="url" />
         </label>
         <p id="night-error" class="modal__error" hidden></p>
         <div class="modal__actions">

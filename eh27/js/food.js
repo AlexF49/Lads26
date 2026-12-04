@@ -1,10 +1,12 @@
-// EH27 food menu: a card per night (adults, kids, chefs, plus an optional note such as
-// "Eating out"). Anyone can edit, and every open page updates live.
-// Data: eh27_food_nights (sql/eh27_food.sql).
+// EH27 food menu: a card per day (lunch, adults' dinner, sides, kids, chefs, plus an
+// optional note such as "Eating out" and a website link). Anyone can edit, and every open
+// page updates live. Data: eh27_food_nights (sql/eh27_food.sql, sql/eh27_food_details.sql).
 import { supabase } from './supabaseClient.js';
 
 const FIELDS = [
+  { key: 'lunch', label: 'Lunch' },
   { key: 'adults', label: 'Adults' },
+  { key: 'sides', label: 'Sides' },
   { key: 'kids', label: 'Kids' },
   { key: 'chefs', label: 'Chefs' },
 ];
@@ -17,9 +19,12 @@ const formEl = document.getElementById('night-form');
 const errorEl = document.getElementById('night-error');
 const inputs = {
   note: document.getElementById('night-note'),
+  lunch: document.getElementById('night-lunch'),
   adults: document.getElementById('night-adults'),
+  sides: document.getElementById('night-sides'),
   kids: document.getElementById('night-kids'),
   chefs: document.getElementById('night-chefs'),
+  link: document.getElementById('night-link'),
 };
 
 let nights = [];
@@ -51,22 +56,27 @@ function render() {
   nightsEl.innerHTML = nights
     .map((n) => {
       const rows = FIELDS.filter(({ key }) => !n.note || n[key]);
+      // The website link sits outside the tappable card, so tapping it opens the site
+      // rather than the edit form.
       return `
-        <button type="button" class="food-night" data-day="${n.day}">
-          <span class="food-night__title">${formatDay(n.day)}</span>
-          ${n.note ? `<span class="food-night__note">${escapeHtml(n.note)}</span>` : ''}
-          ${rows.map(({ key, label }) => `
-            <span class="food-night__row">
-              <span class="food-night__label">${label}</span>
-              <span class="food-night__value${n[key] ? '' : ' food-night__value--tbc'}">${n[key] ? escapeHtml(n[key]) : 'TBC'}</span>
-            </span>`).join('')}
-        </button>`;
+        <div class="food-night">
+          <button type="button" class="food-night__card" data-day="${n.day}">
+            <span class="food-night__title">${formatDay(n.day)}</span>
+            ${n.note ? `<span class="food-night__note">${escapeHtml(n.note)}</span>` : ''}
+            ${rows.map(({ key, label }) => `
+              <span class="food-night__row">
+                <span class="food-night__label">${label}</span>
+                <span class="food-night__value${n[key] ? '' : ' food-night__value--tbc'}">${n[key] ? escapeHtml(n[key]) : 'TBC'}</span>
+              </span>`).join('')}
+          </button>
+          ${n.link ? `<a class="food-night__link" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">Restaurant website &rarr;</a>` : ''}
+        </div>`;
     })
     .join('');
 }
 
 async function load() {
-  const { data, error } = await supabase.from('eh27_food_nights').select('day, note, adults, kids, chefs').order('day');
+  const { data, error } = await supabase.from('eh27_food_nights').select('day, note, lunch, adults, sides, kids, chefs, link').order('day');
   if (error) {
     setStatus(`Could not load the food menu: ${error.message}`, true);
     return;
@@ -88,6 +98,13 @@ function openNight(day) {
 formEl.addEventListener('submit', async (e) => {
   e.preventDefault();
   const row = Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.value.trim() || null]));
+  // Links must be web addresses; "restaurant.com" gets https:// added.
+  if (row.link && !/^https?:\/\//i.test(row.link)) row.link = `https://${row.link}`;
+  if (row.link && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(row.link)) {
+    errorEl.textContent = 'That link doesn’t look like a web address.';
+    errorEl.hidden = false;
+    return;
+  }
   const { error } = await supabase
     .from('eh27_food_nights')
     .update({ ...row, updated_at: new Date().toISOString() })

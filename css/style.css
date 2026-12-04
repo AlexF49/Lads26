@@ -2084,18 +2084,33 @@ body {
 }
 /* ---- EH27 food menu: a card per night ---- */
 .food-night {
-  display: block;
-  width: 100%;
   background: var(--bg-card);
-  border: none;
   border-radius: 14px;
   padding: 0.9rem 1rem;
   margin-bottom: 0.9rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* The tappable part of the card (opens the edit form) */
+.food-night__card {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
   text-align: left;
   font: inherit;
   color: var(--text);
   cursor: pointer;
+}
+
+.food-night__link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--europe);
+  text-decoration: none;
 }
 
 .food-night__title {
@@ -2138,4 +2153,9 @@ body {
 .food-night__value--tbc {
   color: var(--text-muted);
   font-style: italic;
+}
+.food-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }

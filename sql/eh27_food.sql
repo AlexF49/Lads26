@@ -25,10 +25,10 @@ alter publication supabase_realtime add table eh27_food_nights;
 -- The 7 nights, Saturday 31 July to Friday 6 August 2027. Alex cooks every home-cooked
 -- night, paired with one other; Monday is a different option and Wednesday is a night out.
 insert into eh27_food_nights (day, note, chefs) values
-  ('2027-07-31', null,               'Alex & Conrad'),
+  ('2027-07-31', null,               'Alex & Christina'),
   ('2027-08-01', null,               'Alex & Nick'),
   ('2027-08-02', 'Different option', null),
   ('2027-08-03', null,               'Alex & Karen'),
   ('2027-08-04', 'Eating out',       null),
-  ('2027-08-05', null,               'Alex & Christina'),
+  ('2027-08-05', null,               'Alex & Conrad'),
   ('2027-08-06', null,               'Alex & Chloe');

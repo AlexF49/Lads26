@@ -1,8 +1,8 @@
 // FSB Tours dinner choices for one night (food-day.html?day=2027-08-01): everyone on the trip
-// with a radio choice of Option 1 / Option 2 / Kids, and a count for the chefs. Saves on
-// tap and updates live. Adults default to Option 1 and children to the kids' meal; only
-// changes from that default are stored. Data: eh27_people, eh27_food_choices,
-// eh27_food_nights (sql/eh27_food_choices.sql).
+// with tick boxes for Option 1 / Option 2 / Kids (any number, including none), and a count
+// for the chefs. Saves on tap and updates live. Adults default to Option 1 and children to
+// the kids' meal; only changes from that default are stored. Data: eh27_people,
+// eh27_food_choices (choices list), eh27_food_nights (sql/eh27_food_choices*.sql).
 import { supabase } from './supabaseClient.js';
 
 const CHOICES = [
@@ -23,7 +23,7 @@ const bodyEl = document.getElementById('choices-body');
 
 let night = null;
 let people = [];
-let saved = new Map(); // person -> choice, for people who changed from their default
+let saved = new Map(); // person -> list of choices, for people who changed from their default
 
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
@@ -40,14 +40,20 @@ function formatDay(dayStr) {
   return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-const defaultChoice = (person) => (person.is_child ? 'kids' : 'option1');
-const choiceFor = (person) => saved.get(person.name) ?? defaultChoice(person);
+const defaultChoices = (person) => [person.is_child ? 'kids' : 'option1'];
+const choicesFor = (person) => saved.get(person.name) ?? defaultChoices(person);
 
 // ---------------- Rendering ----------------
 
 function renderSummary() {
+  // Someone who ticks two dishes is counted for both.
   const counts = Object.fromEntries(CHOICES.map(({ key }) => [key, []]));
-  for (const p of people) counts[choiceFor(p)].push(p.name);
+  const nothing = [];
+  for (const p of people) {
+    const picks = choicesFor(p);
+    if (!picks.length) nothing.push(p.name);
+    for (const key of picks) counts[key]?.push(p.name);
+  }
 
   summaryEl.innerHTML = `
     <h2 class="rules-card__title">Dinner</h2>
@@ -60,6 +66,14 @@ function renderSummary() {
           <span class="choices-count__who">${counts[key].length ? escapeHtml(counts[key].join(', ')) : 'Nobody'}</span>
         </span>
       </div>`).join('')}
+    ${nothing.length ? `
+      <div class="choices-count">
+        <span class="choices-count__n choices-count__n--none">${nothing.length}</span>
+        <span class="choices-count__dish">
+          <strong>Nothing ticked</strong>
+          <span class="choices-count__who">${escapeHtml(nothing.join(', '))}</span>
+        </span>
+      </div>` : ''}
     <div class="choices-count">
       <span class="choices-count__n choices-count__n--sides" aria-hidden="true">🥗</span>
       <span class="choices-count__dish">
@@ -86,19 +100,19 @@ function renderTable() {
         <th>${label}<span class="choices-table__dish">${night[key] ? escapeHtml(night[key]) : '—'}</span></th>`).join('')}
     </tr>`;
 
-  // A choice with no dish set (e.g. no Option 2 tonight) can't be picked, unless someone
-  // already picked it before the dish was removed — then it stays visible so they notice.
+  // A choice with no dish set (e.g. no Option 2 tonight) can't be ticked, unless someone
+  // already ticked it before the dish was removed — then it stays visible so they notice.
   bodyEl.innerHTML = people
     .map((p) => {
-      const current = choiceFor(p);
+      const picks = choicesFor(p);
       return `
-        <tr>
+        <tr data-row="${escapeHtml(p.name)}">
           <th scope="row">${escapeHtml(p.name)}${p.is_child ? '<span class="choices-table__child">child</span>' : ''}</th>
           ${CHOICES.map(({ key, label }) => `
             <td>
-              <input type="radio" name="choice-${escapeHtml(p.name)}" value="${key}"
+              <input type="checkbox" value="${key}"
                 aria-label="${escapeHtml(p.name)}: ${label}" data-person="${escapeHtml(p.name)}"
-                ${current === key ? 'checked' : ''} ${!night[key] && current !== key ? 'disabled' : ''} />
+                ${picks.includes(key) ? 'checked' : ''} ${!night[key] && !picks.includes(key) ? 'disabled' : ''} />
             </td>`).join('')}
         </tr>`;
     })
@@ -118,7 +132,7 @@ async function load() {
   const [nightRes, peopleRes, choicesRes] = await Promise.all([
     supabase.from('eh27_food_nights').select('day, note, lunch, option1, option2, sides, kids').eq('day', day).maybeSingle(),
     supabase.from('eh27_people').select('name, is_child').order('sort_order'),
-    supabase.from('eh27_food_choices').select('person, choice').eq('day', day),
+    supabase.from('eh27_food_choices').select('person, choices').eq('day', day),
   ]);
   const error = nightRes.error || peopleRes.error || choicesRes.error;
   if (error) {
@@ -142,23 +156,25 @@ async function load() {
 
   setStatus('');
   people = peopleRes.data;
-  saved = new Map(choicesRes.data.map((c) => [c.person, c.choice]));
+  saved = new Map(choicesRes.data.map((c) => [c.person, c.choices]));
   render();
 }
 
 bodyEl.addEventListener('change', async (e) => {
-  const input = e.target.closest('input[type="radio"]');
+  const input = e.target.closest('input[type="checkbox"]');
   if (!input) return;
   const person = input.dataset.person;
-  const choice = input.value;
+  // Everything ticked in this person's row, in column order.
+  const row = input.closest('[data-row]');
+  const choices = [...row.querySelectorAll('input[type="checkbox"]:checked')].map((cb) => cb.value);
 
   const previous = saved.get(person);
-  saved.set(person, choice);
+  saved.set(person, choices);
   renderSummary();
 
   const { error } = await supabase
     .from('eh27_food_choices')
-    .upsert({ day, person, choice, updated_at: new Date().toISOString() }, { onConflict: 'day,person' });
+    .upsert({ day, person, choices, updated_at: new Date().toISOString() }, { onConflict: 'day,person' });
   if (error) {
     // Put the previous choice back so the page matches what's actually saved.
     if (previous) saved.set(person, previous);

@@ -2309,6 +2309,11 @@ body {
   color: var(--text-muted);
 }
 
+.choices-count__n--none {
+  background: #8a948f;
+}
+
+.choices-table input[type="checkbox"],
 .choices-table input[type="radio"] {
   width: 1.3rem;
   height: 1.3rem;

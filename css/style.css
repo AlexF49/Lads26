@@ -2748,3 +2748,27 @@ a.traitors-name {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Food Menu lunch note: a tappable card that opens the edit form */
+.food-intro-card {
+  display: block;
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.food-intro-card .food-intro {
+  display: block;
+  white-space: pre-line;
+}
+
+.food-intro-card__edit {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--europe);
+}

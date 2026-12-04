@@ -16,9 +16,11 @@
 
     <p id="status" class="status"></p>
 
-    <div class="rules-card">
-      <p class="food-intro">🥗 Every lunch is a spread of salad, bread, cheese, cured meats and so on, with one main added on top — that day's main is shown below.</p>
-    </div>
+    <!-- Lunch provisions note: tap to edit (stored as eh27_settings 'food_lunch_note') -->
+    <button type="button" class="rules-card food-intro-card" id="lunch-note-card" aria-label="Edit the lunch note">
+      <span class="food-intro">🥗 <span id="lunch-note-text">Every lunch is a spread of salad, bread, cheese, cured meats and so on, with one main added on top — that day's main is shown below.</span></span>
+      <span class="food-intro-card__edit">✏️ Edit</span>
+    </button>
 
     <div id="nights"></div>
   </div>
@@ -63,6 +65,24 @@
           <input type="text" id="night-link" placeholder="Optional — e.g. a restaurant's website" maxlength="300" inputmode="url" />
         </label>
         <p id="night-error" class="modal__error" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="change-btn" data-close>Cancel</button>
+          <button type="submit" class="save-btn itinerary-save-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Editing the lunch note -->
+  <div id="lunch-backdrop" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 class="modal__title">Lunch note</h2>
+      <form id="lunch-form">
+        <label class="modal__label">
+          What's provided for lunch
+          <textarea id="lunch-note-input" rows="5" maxlength="1000" required></textarea>
+        </label>
+        <p id="lunch-error" class="modal__error" hidden></p>
         <div class="modal__actions">
           <button type="button" class="change-btn" data-close>Cancel</button>
           <button type="submit" class="save-btn itinerary-save-btn">Save</button>

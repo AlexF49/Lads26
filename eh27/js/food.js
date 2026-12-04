@@ -140,11 +140,56 @@ backdrop.addEventListener('click', (e) => {
   if (e.target === backdrop || e.target.closest('[data-close]')) backdrop.hidden = true;
 });
 
-// Live updates: reload when anyone changes a night.
+// ---------------- Lunch note (editable text at the top) ----------------
+// Stored as eh27_settings 'food_lunch_note' (sql/eh27_settings.sql); the HTML holds a
+// default that shows until it loads.
+
+const LUNCH_KEY = 'food_lunch_note';
+const lunchTextEl = document.getElementById('lunch-note-text');
+const lunchBackdrop = document.getElementById('lunch-backdrop');
+const lunchForm = document.getElementById('lunch-form');
+const lunchInput = document.getElementById('lunch-note-input');
+const lunchErrorEl = document.getElementById('lunch-error');
+
+async function loadLunchNote() {
+  const { data, error } = await supabase.from('eh27_settings').select('value').eq('key', LUNCH_KEY).maybeSingle();
+  if (!error && data) lunchTextEl.textContent = data.value;
+}
+
+document.getElementById('lunch-note-card').addEventListener('click', () => {
+  lunchInput.value = lunchTextEl.textContent;
+  lunchErrorEl.hidden = true;
+  lunchBackdrop.hidden = false;
+  lunchInput.focus();
+});
+
+lunchForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const value = lunchInput.value.trim();
+  if (!value) return;
+  const { error } = await supabase
+    .from('eh27_settings')
+    .upsert({ key: LUNCH_KEY, value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) {
+    lunchErrorEl.textContent = `Could not save: ${error.message}`;
+    lunchErrorEl.hidden = false;
+    return;
+  }
+  lunchTextEl.textContent = value;
+  lunchBackdrop.hidden = true;
+});
+
+lunchBackdrop.addEventListener('click', (e) => {
+  if (e.target === lunchBackdrop || e.target.closest('[data-close]')) lunchBackdrop.hidden = true;
+});
+
+// Live updates: reload when anyone changes a night or the lunch note.
 supabase
   .channel('eh27-food')
   .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_food_nights' }, load)
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'eh27_settings' }, loadLunchNote)
   .subscribe();
 
 setStatus('Loading…');
 load();
+loadLunchNote();

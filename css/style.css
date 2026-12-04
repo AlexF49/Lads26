@@ -2409,3 +2409,179 @@ body {
   color: #ffffff;
   padding: 0.4rem 0.7rem;
 }
+
+/* ---- FSB Tours Traitors ---- */
+.traitors-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+}
+
+.traitors-stat {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #eef1ef;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.traitors-stat--traitor {
+  background: #fde2df;
+  color: #b42318;
+}
+
+.traitors-stat--faithful {
+  background: #dcf5e3;
+  color: #157f3b;
+}
+
+.traitors-list {
+  padding: 0.4rem 0.6rem;
+}
+
+.traitors-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eef1ef;
+}
+
+.traitors-row:last-child {
+  border-bottom: none;
+}
+
+/* The name: tap to choose a role. Red = Traitor, green = Faithful. */
+.traitors-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid #e3e7e4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.traitors-name__text {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.traitors-name__role {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.traitors-name--traitor {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #ffffff;
+}
+
+.traitors-name--faithful {
+  background: #1e9e4f;
+  border-color: #1e9e4f;
+  color: #ffffff;
+}
+
+.traitors-row--murdered .traitors-name {
+  opacity: 0.55;
+}
+
+.traitors-row--murdered .traitors-name__text {
+  text-decoration: line-through;
+}
+
+/* Alive / Murdered slide switch */
+.traitors-switch {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.traitors-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.traitors-switch__track {
+  position: relative;
+  width: 3.2rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  background: #1e9e4f;
+  transition: background 0.2s;
+}
+
+.traitors-switch__thumb {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.traitors-switch input:checked + .traitors-switch__track {
+  background: #555f5a;
+}
+
+.traitors-switch input:checked + .traitors-switch__track .traitors-switch__thumb {
+  transform: translateX(1.4rem);
+}
+
+.traitors-switch input:focus-visible + .traitors-switch__track {
+  outline: 2px solid var(--europe);
+  outline-offset: 2px;
+}
+
+.traitors-switch__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 4.2rem;
+  text-align: center;
+}
+
+/* Role picker */
+.traitors-role-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.traitors-role-btn {
+  padding: 1rem 0.5rem;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.traitors-role-btn--traitor {
+  background: #c0392b;
+}
+
+.traitors-role-btn--faithful {
+  background: #1e9e4f;
+}

@@ -38,6 +38,63 @@ export const ACTIVITIES = [
     itinerary: ['golf'],
   },
   {
+    id: 9,
+    name: 'Waterpark',
+    emoji: '🌊',
+    tagline: 'Aquashow Park, Quarteira · Wed 4 Aug',
+    glance: { when: 'Wed 4 Aug · 10:00–16:00', ages: 'All ages', price: 'Adults €40 · juniors €30' },
+    about:
+      'Dads and kids’ day at Aquashow Park in Quarteira — named Europe’s Leading Water Park 2026 at the World Travel Awards. Around two dozen rides and pools are all in the ticket: big hitters like the Flash Coaster, Watercoaster, Free Fall, Air Race and Top Swing, slides such as the Twin Space Shuttle and Speed Race, plus a wave pool, lazy river, tropical pool and the Aquakids and Aqualandia areas for younger ones.',
+    goodToKnow: [
+      'Summer (July–August) prices: Standard ages 11–64 €40; Junior (1 m or taller, up to 10) €30; Senior 65+ €30; under 1 m free. Bring ID for junior tickets.',
+      'Open every day 10:00–18:00 in season; the ticket office shuts at 17:00.',
+      'Online tickets bought by 31 January 2027 are 20% off, though another page says discounts only apply at the park — check the ticket site.',
+      'Some rides have minimum heights (1.00 m to 1.40 m) — check the ride pages before promising anything to the smaller ones.',
+      'You can bring your own food and drink. There’s also a restaurant (burgers, hot dogs, salads, ice cream).',
+      'Sunbeds and inner tubes are free. Lockers are €5 plus a €5 deposit. Towels are sold in the shop rather than hired, so bring your own.',
+      'Free car park (unattended). Babies need swim nappies; no jewellery or glasses on the rides.',
+      'Children under 12 must be with a paying adult.',
+    ],
+    places: [
+      { name: 'Aquashow Park', address: 'Volta do Park n.º 1, 8125-313 Quarteira', map: 'Aquashow Park, Volta do Park 1, 8125-313 Quarteira, Portugal' },
+    ],
+    links: [
+      { label: 'Buy tickets', url: 'https://tickets.aquashowpark.com/en/' },
+      { label: 'Aquashow Park website', url: 'https://aquashowpark.com/en/home/' },
+      { label: 'Rides & attractions', url: 'https://aquashowpark.com/en/waterpark-attractions/' },
+    ],
+    phone: '+351 289 315 129',
+    email: 'reservas@aquashowpark.com',
+    itinerary: ['waterpark'],
+  },
+  {
+    id: 10,
+    name: 'Spa Day – Ladies',
+    emoji: '💆‍♀️',
+    tagline: '7 Seven Spa, Hilton Vilamoura · Wed 4 Aug',
+    glance: { when: 'Wed 4 Aug · 10:00–16:00', ages: '16+', price: 'On request' },
+    about:
+      'Ladies’ day at 7 Seven Spa in the Hilton Vilamoura As Cascatas Golf Resort — billed as Portugal’s largest spa. There’s an indoor thermal pool, Turkish baths, saunas, an experience shower and a zen garden, with facials, body scrubs and wraps, signature combined treatments and massages, and complimentary refreshments.',
+    goodToKnow: [
+      'Open to non-hotel guests, but spa entry costs extra and must be booked in advance — prices aren’t online, so ask the spa when booking.',
+      'Any treatment includes access to the thermal circuit (pool, baths, saunas).',
+      'Swimming caps are compulsory on the thermal circuit — bring one or buy one at reception.',
+      'Arrive 15 minutes before your first treatment and mention any health issues at reception.',
+      'Cancel at least 12 hours ahead, or there’s a 50% cancellation / no-show fee.',
+      'Over-16s only.',
+      'Open 9:45–21:00 on weekdays (9:45–20:00 at weekends), so 10:00–16:00 on the Wednesday is fine.',
+    ],
+    places: [
+      { name: '7 Seven Spa, Hilton Vilamoura As Cascatas', address: 'Rua da Torre d’Água Lote 4.11.1B, 8125-615 Vilamoura', map: 'Hilton Vilamoura As Cascatas Golf Resort & Spa, Vilamoura, Portugal' },
+    ],
+    links: [
+      { label: 'Spa page (Hilton)', url: 'https://www.hilton.com/en/hotels/faohihi-hilton-vilamoura-as-cascatas-golf-resort-and-spa/spa/' },
+    ],
+    phone: '+351 289 320 950',
+    email: 'spa.vilamoura@hilton.com',
+    itinerary: ['spa day'],
+  },
+  {
     id: 1,
     name: 'Mega Arena',
     emoji: '🏃',

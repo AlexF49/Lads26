@@ -6,11 +6,12 @@
 import { supabase } from './supabaseClient.js';
 import { ACTIVITIES } from './activities-data.js';
 
-// An event titled like an activity's `itinerary` names ("Golf", "Golf - Lads"…) links to
-// that activity's page.
+// An event whose title contains one of an activity's `itinerary` names as whole words
+// ("Golf", "Dads’ Golf", "Golf - Lads"…) links to that activity's page. Hyphens count as
+// part of a word, so "Mini-golf" doesn't match "golf".
 function activityFor(title) {
-  const t = String(title ?? '').trim().toLowerCase();
-  return ACTIVITIES.find((a) => (a.itinerary ?? []).some((n) => t === n || t.startsWith(`${n} `)));
+  const words = ` ${String(title ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, ' ').trim()} `;
+  return ACTIVITIES.find((a) => (a.itinerary ?? []).some((n) => words.includes(` ${n} `)));
 }
 
 const statusEl = document.getElementById('status');

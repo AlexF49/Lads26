@@ -16,9 +16,38 @@
 
     <p id="status" class="status"></p>
 
-    <div class="rules-card traitors-summary" id="summary" hidden></div>
+    <!-- Left: who's still in the game. Right: opens the game schedule and rules. -->
+    <div class="traitors-top">
+      <div class="rules-card traitors-summary" id="summary" hidden></div>
+      <button type="button" class="rules-card traitors-schedule-btn" id="schedule-btn">
+        <span class="traitors-schedule-btn__emoji">📅</span>
+        <span class="traitors-schedule-btn__label">Schedule</span>
+        <span class="traitors-schedule-btn__hint">Tap for the week &amp; rules</span>
+      </button>
+    </div>
 
     <div class="choices-wrap traitors-list" id="players"></div>
+  </div>
+
+  <!-- Schedule & rules pop-up -->
+  <div id="schedule-backdrop" class="modal-backdrop" hidden>
+    <div class="modal traitors-schedule" role="dialog" aria-labelledby="schedule-title">
+      <h2 class="modal__title" id="schedule-title">📅 Schedule</h2>
+      <ol class="traitors-schedule__list">
+        <li><strong>Monday</strong><span>Eviction + Murder</span></li>
+        <li><strong>Tuesday</strong><span>Eviction + Murder</span></li>
+        <li><strong>Wednesday</strong><span>Eviction + Murder</span></li>
+        <li class="traitors-schedule__final"><strong>Thursday</strong><span>Final Banishment</span></li>
+      </ol>
+
+      <h3 class="rules-card__title traitors-schedule__rules-title">Rules</h3>
+      <!-- Rules to be added -->
+      <p class="traitors-schedule__rules">Rules coming soon.</p>
+
+      <div class="modal__actions">
+        <button type="button" class="change-btn" data-close>Close</button>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="js/traitors.js"></script>

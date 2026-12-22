@@ -98,6 +98,16 @@ playersEl.addEventListener('change', async (e) => {
   }
 });
 
+// Schedule & rules pop-up: opens from the Schedule box; closes on Close, the backdrop or Esc.
+const scheduleBackdrop = document.getElementById('schedule-backdrop');
+document.getElementById('schedule-btn').addEventListener('click', () => { scheduleBackdrop.hidden = false; });
+scheduleBackdrop.addEventListener('click', (e) => {
+  if (e.target === scheduleBackdrop || e.target.closest('[data-close]')) scheduleBackdrop.hidden = true;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') scheduleBackdrop.hidden = true;
+});
+
 // Live updates: roles, alive/murdered and note counts.
 supabase
   .channel('eh27-traitors')

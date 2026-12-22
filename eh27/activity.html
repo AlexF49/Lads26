@@ -37,11 +37,16 @@
 
       const glance = a.glance
         ? `<div class="activity-glance">
-            ${[['Ages', a.glance.ages], ['Duration', a.glance.duration], ['Price', a.glance.price]]
+            ${[['When', a.glance.when], ['Ages', a.glance.ages], ['Duration', a.glance.duration], ['Price', a.glance.price]]
               .filter(([, v]) => v)
               .map(([label, v]) => `<div class="activity-glance__item"><span class="activity-glance__label">${label}</span><span class="activity-glance__value">${esc(v)}</span></div>`)
               .join('')}
           </div>`
+        : '';
+
+      // Activities that are on the itinerary link back to it.
+      const onItinerary = a.itinerary?.length
+        ? `<p><a class="location-link" href="itinerary.html">See it on the itinerary &rarr;</a></p>`
         : '';
 
       const contact = [
@@ -54,6 +59,7 @@
         <div class="rules-card">
           ${glance}
           <p class="location-lead">${esc(a.about ?? 'Details coming soon.')}</p>
+          ${onItinerary}
         </div>
 
         ${a.goodToKnow?.length ? `

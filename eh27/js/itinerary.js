@@ -4,6 +4,14 @@
 // Day picker in the edit form. Data: eh27_itinerary_days + eh27_itinerary_events
 // (sql/eh27_itinerary.sql, sql/eh27_itinerary_order.sql).
 import { supabase } from './supabaseClient.js';
+import { ACTIVITIES } from './activities-data.js';
+
+// An event titled like an activity's `itinerary` names ("Golf", "Golf - Lads"…) links to
+// that activity's page.
+function activityFor(title) {
+  const t = String(title ?? '').trim().toLowerCase();
+  return ACTIVITIES.find((a) => (a.itinerary ?? []).some((n) => t === n || t.startsWith(`${n} `)));
+}
 
 const statusEl = document.getElementById('status');
 const listEl = document.getElementById('itinerary');
@@ -77,14 +85,18 @@ function render() {
       <section class="itinerary-day">
         <button type="button" class="itinerary-day__title" data-edit-day="${day}">${formatDay(day)}</button>
         <ul class="itinerary-events" data-list-day="${day}">
-          ${events.map((ev) => `
+          ${events.map((ev) => {
+            const act = activityFor(ev.title);
+            return `
             <li class="itinerary-events__item" data-id="${ev.id}">
               <span class="itinerary-event__handle" aria-label="Drag to move">⠿</span>
               <button type="button" class="itinerary-event" data-day="${day}" data-event="${ev.id}">
                 <span class="itinerary-event__title">${escapeHtml(ev.title)}</span>
                 ${ev.notes ? `<span class="itinerary-event__notes">${escapeHtml(ev.notes)}</span>` : ''}
               </button>
-            </li>`).join('')}
+              ${act ? `<a class="itinerary-event__link" href="activity.html?id=${act.id}">${act.emoji} Details &rarr;</a>` : ''}
+            </li>`;
+          }).join('')}
         </ul>
         <button type="button" class="itinerary-add-event" data-add-event="${day}">+ Add event</button>
       </section>`)

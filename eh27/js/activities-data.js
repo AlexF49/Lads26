@@ -3,11 +3,40 @@
 // (links below), checked December 2026 — prices and times can change, so check before
 // booking. GetYourGuide shows prices in £ for UK visitors; other sites in €.
 //
-// Fields: name, emoji, tagline (tile subtitle), glance (ages / duration / price), about,
-// goodToKnow (list), places (name, address, map search, optional note), links, phone, email.
+// Fields: name, emoji, tagline (tile subtitle), glance (when / ages / duration / price), about,
+// goodToKnow (list), places (name, address, map search, optional note), links, phone, email,
+// itinerary (lower-case event titles on itinerary.html that link back to this page).
 export const CHECKED = 'December 2026';
 
 export const ACTIVITIES = [
+  {
+    id: 8,
+    name: 'Lads Golf',
+    emoji: '🏌️',
+    tagline: 'Quinta de Cima · Mon 2 Aug, 08:00 tee off',
+    glance: { when: 'Mon 2 Aug · tee off 08:00', duration: 'About 4h20 (18 holes)', price: '€105 pp + €50 per buggy' },
+    about:
+      'A morning round at Quinta de Cima, the championship course at the Quinta da Ria resort near Tavira, about 35 minutes east of the villa. It’s a Rocky Roquemore design (opened 2002) laid out over open, rolling countryside with olive, carob and almond trees: generous fairways, well-placed bunkers and greens that need a careful approach. A creek winds across several fairways, and the closing stretch of 16, 17 and 18 brings in doglegs, sand and water — the par-5 16th is the hole people talk about.',
+    goodToKnow: [
+      'Timings: leave the villa at 07:00 (about a 35-minute drive) to check in and warm up on the range before the 08:00 tee off.',
+      'Green fee €105 per person. Buggies €50 each (two to a buggy). Club hire to be confirmed — Algarve Golf lists sets at about €29.',
+      '18 holes, par 72. 6,586 m off the back tees (course rating 74.4, slope 135); the other tees play 6,147 m, 5,552 m and 5,032 m.',
+      'The scorecard’s pace of play is 4 hours 20 minutes for the round.',
+      'Practice: a 300 m driving range with grass bays, a putting green by each course, and a 9-hole pitch-and-putt academy.',
+      'Clubhouse: the Ria Terrace Restaurant (Portuguese dishes, burgers, salads, pizzas) and a pro shop with Titleist, Callaway, Srixon and FootJoy.',
+      'Dress code and handicap rules aren’t on the website — go with normal golf wear (collared shirt, no denim) and ask when confirming the booking.',
+    ],
+    places: [
+      { name: 'Quinta de Cima, Quinta da Ria resort', address: 'Quinta da Ria, 8900-057 Vila Nova de Cacela', map: 'Quinta da Ria Golf, 8900-057 Vila Nova de Cacela, Portugal' },
+    ],
+    links: [
+      { label: 'Quinta de Cima course page', url: 'https://www.quintadaria.com/quinta-de-cima/' },
+      { label: 'Course scorecard (PDF)', url: 'https://www.quintadaria.com/wp-content/uploads/2024/12/QdC_score_card_web-cima.pdf' },
+    ],
+    phone: '+351 281 950 580',
+    email: 'reservations@quintadaria.com',
+    itinerary: ['golf'],
+  },
   {
     id: 1,
     name: 'Mega Arena',

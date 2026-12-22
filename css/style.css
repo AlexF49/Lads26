@@ -2024,6 +2024,21 @@ body {
   font-weight: 700;
 }
 
+/* Link from an itinerary event to its activity page (e.g. Golf -> Lads Golf) */
+.itinerary-event__link {
+  flex: none;
+  align-self: center;
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: #eef3ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+}
+
 .itinerary-event__notes {
   display: block;
   margin-top: 0.15rem;
